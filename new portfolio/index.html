@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hussein Farroukh · Fullstack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=Source+Serif+4:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --ink:#14202B; --muted:#52606D; --line:#C9D2DA;
+  --fe:#1F7A8C; --api:#3B4A9C; --db:#A8730F;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A24; --surface:#16242F; --ink:#E8EEF3; --muted:#9FB0BE; --line:#2B3D4B;
+    --fe:#5CC3D6; --api:#8E9DEB; --db:#E3A843; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A24; --surface:#16242F; --ink:#E8EEF3; --muted:#9FB0BE; --line:#2B3D4B;
+  --fe:#5CC3D6; --api:#8E9DEB; --db:#E3A843; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fe);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;font-family:var(--display);font-weight:700}
+header nav{display:flex;gap:1.5rem;font-weight:500}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+h1{font:800 clamp(2.4rem,7vw,4.6rem)/1.02 var(--display);letter-spacing:-.025em;margin:3rem 0 1.5rem;max-width:16ch}
+.lede{max-width:38rem;color:var(--muted);margin:0 0 3.5rem}
+h2{font:700 1.5rem/1.2 var(--display);margin:0 0 .5rem}
+.stack-intro{max-width:38rem;color:var(--muted);margin:0 0 1.5rem}
+.stack{border-top:1px solid var(--line)}
+.layer{border-bottom:1px solid var(--line);border-left:8px solid var(--c);background:transparent;transition:background .2s}
+.layer[data-open="true"]{background:var(--surface)}
+.layer button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:1.25rem 1.25rem;cursor:pointer;font-family:var(--display)}
+.layer button:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+.layer .name{font-size:1.6rem;font-weight:800;color:var(--c)}
+.layer .tag{color:var(--muted);font-size:1rem;font-weight:500;text-align:right}
+.panel{padding:0 1.25rem 1.5rem}
+.panel[hidden]{display:none}
+.panel p{margin:0 0 1rem;max-width:40rem}
+.skills{font-family:var(--display);font-weight:500;margin:0 0 1.25rem}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.panel li{padding-left:1rem;border-left:2px solid var(--c)}
+.panel li strong{font-family:var(--display);font-size:1.1rem}
+.panel li span{display:block;color:var(--muted);font-size:1rem}
+section.plain.wide{max-width:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface);border:1px solid var(--line)}
+.gallery figcaption{font:700 1.05rem/1.3 var(--display);margin-top:.5rem}
+.empty{color:var(--muted);margin:1rem 0 0}
+#dashboard{margin:4.5rem 0 0;padding:1.5rem;border:1px solid var(--line);background:var(--surface)}
+#dashboard[hidden]{display:none}
+#dashboard form{display:grid;gap:.75rem;max-width:28rem;margin:1rem 0 1rem}
+#dashboard label{font:500 1rem var(--display);display:grid;gap:.25rem}
+#dashboard input,#dashboard select{font:inherit;padding:.6rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#dashboard button{font:700 1rem var(--display);padding:.7rem 1rem;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+#dashboard button:disabled{opacity:.5;cursor:default}
+#msg{min-height:1.5rem;color:var(--muted);margin:0 0 1rem}
+.manage{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.manage li{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--line);padding-top:.5rem}
+.manage button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:.3rem .7rem}
+.fe{--c:var(--fe)} .api{--c:var(--api)} .db{--c:var(--db)}
+section.plain{margin:4.5rem 0 0;max-width:38rem}
+section.plain p{margin:0 0 1rem}
+.contact a{font:700 1.4rem var(--display);text-decoration:underline;text-underline-offset:.2em}
+footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
+@media (max-width:560px){.layer .tag{display:none}header nav{gap:1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span>Hussein Farroukh</span>
+    <nav><a href="#stack">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+    <h1>I build the whole product, from the button to the database.</h1>
+    <p class="lede">I’m a fullstack developer. I design interfaces, write the services behind them, and shape the data underneath, so features ship end to end without handoffs.</p>
+
+    <h2 id="stack">Work, by layer</h2>
+    <p class="stack-intro">Pick a layer to see what I do there and the projects that show it.</p>
+
+    <div class="stack">
+      <div class="layer fe" data-open="true">
+        <button type="button" aria-expanded="true" aria-controls="p-fe"><span class="name">Interface</span><span class="tag">What people see and touch</span></button>
+        <div class="panel" id="p-fe">
+          <p>Fast, accessible front ends that stay simple as they grow.</p>
+          <p class="skills">React · TypeScript · Next.js · Tailwind CSS</p>
+          <ul>
+            <li><strong>Project one</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
+            <li><strong>Project two</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="layer api" data-open="false">
+        <button type="button" aria-expanded="false" aria-controls="p-api"><span class="name">Services</span><span class="tag">Where the logic lives</span></button>
+        <div class="panel" id="p-api" hidden="">
+          <p>Clear APIs, reliable auth, and background work that doesn’t fall over.</p>
+          <p class="skills">Node.js · Python · REST · GraphQL</p>
+          <ul>
+            <li><strong>Project three</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="layer db" data-open="false">
+        <button type="button" aria-expanded="false" aria-controls="p-db"><span class="name">Data</span><span class="tag">Where it’s stored and kept safe</span></button>
+        <div class="panel" id="p-db" hidden="">
+          <p>Schemas that fit the product, queries that stay quick, deploys that can be rolled back.</p>
+          <p class="skills">PostgreSQL · Redis · Docker · CI/CD</p>
+          <ul>
+            <li><strong>Project four</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="plain wide" id="projects">
+      <h2>Projects</h2>
+      <div id="projects-gallery"></div>
+    </section>
+
+    <section class="plain wide" id="certifications">
+      <h2>Certifications</h2>
+      <div id="certs-gallery"></div>
+    </section>
+
+    <section class="plain" id="about">
+      <h2>About</h2>
+      <p>Write two or three sentences here: where you work or have worked, what kind of products you like building, and what you’re looking for next.</p>
+    </section>
+
+    <section class="plain contact" id="contact">
+      <h2>Contact</h2>
+      <p>Open to new projects and roles.</p>
+      <a href="mailto:husseinfarroukh4@gmail.com">husseinfarroukh4@gmail.com</a>
+    </section>
+  <section id="dashboard" hidden="">
+      <h2>Dashboard</h2>
+      <p>Add a picture and a name. It appears on the page for every visitor.</p>
+      <form id="add-form">
+        <label>Section<select id="kind"><option value="projects">Project</option><option value="certs">Certification</option></select></label>
+        <label>Name<input id="name" type="text" required="" maxlength="80"></label>
+        <label>Picture<input id="file" type="file" accept="image/*" required=""></label>
+        <button type="submit" id="add-btn">Add and publish</button>
+      </form>
+      <p id="msg" role="status"></p>
+      <h3>Added so far</h3>
+      <ul class="manage" id="manage"></ul>
+    </section>
+  </main>
+
+  <footer>© Hussein Farroukh</footer>
+</div>
+
+<script>
+(function(){
+  var layers=document.querySelectorAll('.layer');
+  layers.forEach(function(layer){
+    var btn=layer.querySelector('button');
+    var panel=layer.querySelector('.panel');
+    btn.addEventListener('click',function(){
+      var open=layer.getAttribute('data-open')==='true';
+      layers.forEach(function(l){
+        l.setAttribute('data-open','false');
+        l.querySelector('button').setAttribute('aria-expanded','false');
+        l.querySelector('.panel').hidden=true;
+      });
+      if(!open){
+        layer.setAttribute('data-open','true');
+        btn.setAttribute('aria-expanded','true');
+        panel.hidden=false;
+      }
+    });
+  });
+})();
+</script>
+<script id="site-data" type="application/json">{"items":[{"id":"5e9bf36aa1be8dbc2a4f746a65670d82","name":"Bachelor of Science in Computer and Communication Engineering","kind":"certs"}]}</script>
+<script>
+(function(){
+var pristine='<!DOCTYPE html>'+document.documentElement.outerHTML;
+var dataEl=document.getElementById('site-data');
+var state={items:[]};
+try{var parsed=JSON.parse(dataEl.textContent);if(parsed&&Array.isArray(parsed.items))state=parsed;}catch(e){}
+var ID=/^[0-9a-f]{32}$/;
+var boxes={projects:document.getElementById('projects-gallery'),certs:document.getElementById('certs-gallery')};
+var emptyText={projects:'Projects will appear here soon.',certs:'Certifications will appear here soon.'};
+function render(){
+  Object.keys(boxes).forEach(function(kind){
+    var box=boxes[kind];box.textContent='';
+    var items=state.items.filter(function(i){return i.kind===kind&&ID.test(i.id);});
+    if(!items.length){var p=document.createElement('p');p.className='empty';p.textContent=emptyText[kind];box.appendChild(p);return;}
+    var ul=document.createElement('ul');ul.className='gallery';
+    items.forEach(function(i){
+      var li=document.createElement('li');var fig=document.createElement('figure');
+      var img=document.createElement('img');img.src='/_blob/'+i.id;img.alt=i.name;img.loading='lazy';
+      var cap=document.createElement('figcaption');cap.textContent=i.name;
+      fig.appendChild(img);fig.appendChild(cap);li.appendChild(fig);ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  });
+}
+render();
+
+var assets=null,art=null;
+var msg=document.getElementById('msg');
+function publish(){
+  var bs=String.fromCharCode(92);
+  var json=JSON.stringify(state).split('<').join(bs+'u003c');
+  var open='<script id="site-data" type="application/json">';
+  var s=pristine.indexOf(open)+open.length;
+  var e=pristine.indexOf('</'+'script>',s);
+  return art.publish(pristine.slice(0,s)+json+pristine.slice(e));
+}
+function renderManage(){
+  var ul=document.getElementById('manage');ul.textContent='';
+  if(!state.items.length){var none=document.createElement('li');none.textContent='Nothing added yet.';ul.appendChild(none);return;}
+  state.items.forEach(function(item,idx){
+    var li=document.createElement('li');var label=document.createElement('span');
+    label.textContent=(item.kind==='certs'?'Certification: ':'Project: ')+item.name;
+    var b=document.createElement('button');b.type='button';b.textContent='Remove';
+    var armed=false;
+    b.addEventListener('click',async function(){
+      if(!armed){armed=true;b.textContent='Confirm remove';return;}
+      b.disabled=true;msg.textContent='Removing…';
+      try{
+        try{await assets.delete(item.id);}catch(e){}
+        state.items.splice(idx,1);
+        await publish();
+      }catch(err){msg.textContent='Could not remove it. Try again.';b.disabled=false;renderManage();}
+    });
+    li.appendChild(label);li.appendChild(b);ul.appendChild(li);
+  });
+}
+function setupDashboard(){
+  document.getElementById('dashboard').hidden=false;
+  renderManage();
+  var form=document.getElementById('add-form');
+  form.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var file=document.getElementById('file').files[0];
+    var name=document.getElementById('name').value.trim();
+    if(!file||!name)return;
+    var btn=document.getElementById('add-btn');btn.disabled=true;msg.textContent='Uploading…';
+    var pushed=false;
+    try{
+      var up=await assets.upload(file);
+      state.items.push({id:up.id,name:name,kind:document.getElementById('kind').value});pushed=true;
+      msg.textContent='Publishing…';
+      await publish();
+    }catch(err){
+      if(pushed)state.items.pop();
+      msg.textContent='Could not add it. Check the picture is under 20 MB and try again.';
+      btn.disabled=false;
+    }
+  });
+}
+if(window.claude&&claude.use){
+  Promise.all([claude.use('assets'),claude.use('artifact')]).then(function(r){
+    assets=r[0];art=r[1];
+    if(assets&&art)setupDashboard();
+  }).catch(function(){});
+}
+})();
+</script></body></html>
