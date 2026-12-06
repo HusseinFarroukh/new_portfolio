@@ -13,6 +13,10 @@ certification images, which appear on the public portfolio page.
 
 ## Image storage
 
-Image metadata is stored in `data/images.json`; uploaded files are stored in
-`public/uploads/`. These local data paths are excluded from Git. Use persistent
-storage when deploying the app so uploads are retained across restarts.
+Image uploads use Vercel Blob so files up to 50 MB are sent directly from the
+browser instead of through a Vercel Function request. In Vercel, create a
+**public** Blob store under **Storage**, connect it to this project, and select
+**Add a read-write token env var to this connection**. This provides the
+`BLOB_READ_WRITE_TOKEN` required to authorize browser uploads. Connect the store
+to the Production and Preview environments you use. For local development,
+connect Development and add the token to `.env.local`.

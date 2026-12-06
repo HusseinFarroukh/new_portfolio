@@ -107,7 +107,7 @@ async function load(){const r=await fetch('/api/images');if(!r.ok)return;const d
 for(const item of data){const li=document.createElement('li'),label=document.createElement('span'),button=document.createElement('button');
 label.textContent=(item.kind==='project'?'Project':'Certification')+': '+item.name;button.textContent='Remove';
 button.onclick=async()=>{if(!confirm('Remove this item?'))return;const remove=await fetch('/api/images/'+item.id,{method:'DELETE'});if(remove.ok){message.textContent='Removed.';load()}else message.textContent='Could not remove it.'};li.append(label,button);items.appendChild(li)}}
-form.onsubmit=async e=>{e.preventDefault();message.textContent='Uploading...';const r=await fetch('/api/images',{method:'POST',body:new FormData(form)});if(r.ok){form.reset();message.textContent='Published.';load()}else message.textContent='Could not publish. Use an image smaller than 10 MB.'};load();
+form.onsubmit=async e=>{e.preventDefault();message.textContent='Uploading...';const r=await fetch('/api/images',{method:'POST',body:new FormData(form)});if(r.ok){form.reset();message.textContent='Published.';load()}else message.textContent='Could not publish. Use an image smaller than 50 MB.'};load();
 </script></body></html>`;
 
 async function serveStatic(req, res, pathname) {
@@ -162,7 +162,7 @@ const server = http.createServer(async (req, res) => {
       const name = (fields.name || "").trim();
       const kind = fields.kind;
       if (!file || !name || name.length > 80 || !["project", "certification"].includes(kind) ||
-          !file.type.startsWith("image/") || file.data.length > 10 * 1024 * 1024) {
+          !file.type.startsWith("image/") || file.data.length > 50 * 1024 * 1024) {
         return sendJson(res, 400, { error: "Invalid input" });
       }
       const items = await readItems();

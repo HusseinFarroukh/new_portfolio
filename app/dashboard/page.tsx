@@ -1,8 +1,15 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
+import { upload } from "@vercel/blob/client";
+import {
+  ALLOWED_IMAGE_TYPES,
+  createImagePath,
+  MAX_IMAGE_SIZE_BYTES,
+  type ImageKind,
+} from "@/lib/image-metadata";
 
-type Item = { id: number; kind: "project" | "certification"; name: string };
+type Item = { id: string; kind: ImageKind; name: string };
 
 export default function Dashboard() {
   const [items, setItems] = useState<Item[]>([]);
@@ -18,18 +25,42 @@ export default function Dashboard() {
   async function addItem(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    const formData = new FormData(form);
+    const file = formData.get("file");
+    const name = String(formData.get("name") ?? "").trim();
+    const kind = String(formData.get("kind") ?? "");
+
+    if (
+      !(file instanceof File) ||
+      !name ||
+      name.length > 80 ||
+      (kind !== "project" && kind !== "certification") ||
+      !ALLOWED_IMAGE_TYPES.includes(file.type) ||
+      file.size > MAX_IMAGE_SIZE_BYTES
+    ) {
+      setMessage("Choose a supported image no larger than 50 MB and enter a name.");
+      return;
+    }
+
     setMessage("Uploading...");
-    const response = await fetch("/api/images", { method: "POST", body: new FormData(form) });
-    if (response.ok) {
+    try {
+      const id = crypto.randomUUID();
+      await upload(createImagePath(kind, id, name), file, {
+        access: "public",
+        contentType: file.type,
+        handleUploadUrl: "/api/images/upload",
+        clientPayload: JSON.stringify({ kind, name, mimeType: file.type }),
+        multipart: true,
+      });
       form.reset();
       setMessage("Published.");
       await load();
-    } else {
-      setMessage("Could not publish. Use an image smaller than 10 MB.");
+    } catch (error) {
+      setMessage(error instanceof Error ? `Could not publish: ${error.message}` : "Could not publish.");
     }
   }
 
-  async function removeItem(id: number) {
+  async function removeItem(id: string) {
     if (!confirm("Remove this item?")) return;
     setMessage("Removing...");
     const response = await fetch(`/api/images/${id}`, { method: "DELETE" });
@@ -53,7 +84,7 @@ export default function Dashboard() {
           <option value="certification">Certification</option>
         </select>
         <input name="name" required maxLength={80} placeholder="Name" style={{ padding: 10 }} />
-        <input name="file" type="file" accept="image/*" required />
+        <input name="file" type="file" accept="image/avif,image/gif,image/jpeg,image/png,image/webp" required />
         <button type="submit" style={{ padding: 12, fontWeight: 700 }}>Add and publish</button>
       </form>
       <p role="status">{message}</p>
