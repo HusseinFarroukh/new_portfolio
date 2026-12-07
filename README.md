@@ -20,3 +20,6 @@ browser instead of through a Vercel Function request. In Vercel, create a
 `BLOB_READ_WRITE_TOKEN` required to authorize browser uploads. Connect the store
 to the Production and Preview environments you use. For local development,
 connect Development and add the token to `.env.local`.
+
+Pinned images stay above unpinned images in the public galleries. If multiple
+images are pinned, the most recently pinned image appears first.

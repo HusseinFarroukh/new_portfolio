@@ -26,8 +26,9 @@ export async function GET() {
     const metadata = parseImagePath(blob.pathname);
     return metadata ? [{ ...metadata, url: blob.url, uploadedAt: blob.uploadedAt }] : [];
   });
-  items.sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime());
-  return NextResponse.json(items.map(({ id, kind, name }) => ({ id, kind, name })));
+  items.sort((a, b) => Number(b.pinned) - Number(a.pinned) ||
+    b.uploadedAt.getTime() - a.uploadedAt.getTime());
+  return NextResponse.json(items.map(({ id, kind, name, pinned }) => ({ id, kind, name, pinned })));
 }
 
 export async function POST(request: Request) {

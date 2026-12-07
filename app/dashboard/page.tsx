@@ -9,7 +9,7 @@ import {
   type ImageKind,
 } from "@/lib/image-metadata";
 
-type Item = { id: string; kind: ImageKind; name: string };
+type Item = { id: string; kind: ImageKind; name: string; pinned: boolean };
 
 export default function Dashboard() {
   const [items, setItems] = useState<Item[]>([]);
@@ -72,6 +72,25 @@ export default function Dashboard() {
     }
   }
 
+  async function setPinned(item: Item, pinned: boolean) {
+    setMessage(pinned ? "Pinning item..." : "Unpinning item...");
+    try {
+      const response = await fetch(`/api/images/${item.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pinned }),
+      });
+      if (!response.ok) {
+        setMessage("Could not update the pinned status.");
+        return;
+      }
+      setMessage(pinned ? "Pinned to the top." : "Unpinned.");
+      await load();
+    } catch (error) {
+      setMessage(error instanceof Error ? `Could not update pin: ${error.message}` : "Could not update the pinned status.");
+    }
+  }
+
   return (
     <main style={{ maxWidth: 760, margin: "0 auto", padding: "2rem 1.25rem", fontFamily: "Arial, sans-serif" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -93,7 +112,12 @@ export default function Dashboard() {
         {items.map((item) => (
           <li key={item.id} style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #ccc", padding: "10px 0" }}>
             <span>{item.kind === "project" ? "Project" : "Certification"}: {item.name}</span>
-            <button type="button" onClick={() => removeItem(item.id)}>Remove</button>
+            <div style={{ display: "flex", gap: 8 }}>
+              <button type="button" aria-pressed={item.pinned} onClick={() => setPinned(item, !item.pinned)}>
+                {item.pinned ? "Unpin" : "Pin to top"}
+              </button>
+              <button type="button" onClick={() => removeItem(item.id)}>Remove</button>
+            </div>
           </li>
         ))}
       </ul>

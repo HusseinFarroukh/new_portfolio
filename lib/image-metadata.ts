@@ -17,12 +17,17 @@ export function encodeImageName(name: string) {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
-export function createImagePath(kind: ImageKind, id: string, name: string) {
-  return `portfolio/${kind}/${id}/${encodeImageName(name)}`;
+export function createImagePath(kind: ImageKind, id: string, name: string, pinned = false) {
+  const prefix = pinned ? "portfolio/pinned" : "portfolio";
+  return `${prefix}/${kind}/${id}/${encodeImageName(name)}`;
 }
 
 export function parseImagePath(pathname: string) {
-  const [root, kind, id, encodedName, ...extra] = pathname.split("/");
+  const parts = pathname.split("/");
+  const pinned = parts[1] === "pinned";
+  const [root, kind, id, encodedName, ...extra] = pinned
+    ? [parts[0], parts[2], parts[3], parts[4], ...parts.slice(5)]
+    : parts;
   if (
     root !== "portfolio" ||
     (kind !== "project" && kind !== "certification") ||
@@ -39,7 +44,12 @@ export function parseImagePath(pathname: string) {
     const bytes = Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
     const name = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     if (!name.trim() || name.length > 80) return null;
-    return { id, kind, name } satisfies { id: string; kind: ImageKind; name: string };
+    return { id, kind, name, pinned } satisfies {
+      id: string;
+      kind: ImageKind;
+      name: string;
+      pinned: boolean;
+    };
   } catch {
     return null;
   }

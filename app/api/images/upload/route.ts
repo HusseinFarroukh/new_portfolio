@@ -36,6 +36,7 @@ export async function POST(request: Request) {
           !metadata ||
           payload.kind !== metadata.kind ||
           payload.name !== metadata.name ||
+          metadata.pinned ||
           typeof payload.mimeType !== "string" ||
           !ALLOWED_IMAGE_TYPES.includes(payload.mimeType) ||
           createImagePath(metadata.kind, metadata.id, metadata.name) !== pathname
