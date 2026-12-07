@@ -26,9 +26,55 @@ export async function GET() {
     const metadata = parseImagePath(blob.pathname);
     return metadata ? [{ ...metadata, url: blob.url, uploadedAt: blob.uploadedAt }] : [];
   });
-  items.sort((a, b) => Number(b.pinned) - Number(a.pinned) ||
+  const grouped = new Map<string, {
+    id: string;
+    kind: ImageKind;
+    name: string;
+    pinned: boolean;
+    uploadedAt: Date;
+    images: Array<{ id: string; url: string; order: number; uploadedAt: Date }>;
+  }>();
+
+  for (const image of items) {
+    let project = grouped.get(image.id);
+    if (!project) {
+      project = {
+        id: image.id,
+        kind: image.kind,
+        name: image.name,
+        pinned: image.pinned,
+        uploadedAt: image.uploadedAt,
+        images: [],
+      };
+      grouped.set(image.id, project);
+    } else {
+      project.pinned = project.pinned && image.pinned;
+      if (image.uploadedAt.getTime() > project.uploadedAt.getTime()) {
+        project.uploadedAt = image.uploadedAt;
+      }
+    }
+    project.images.push({
+      id: image.imageId,
+      url: image.url,
+      order: image.order,
+      uploadedAt: image.uploadedAt,
+    });
+  }
+
+  const projects = Array.from(grouped.values());
+  for (const project of projects) {
+    project.images.sort((a, b) => a.order - b.order ||
+      a.uploadedAt.getTime() - b.uploadedAt.getTime());
+  }
+  projects.sort((a, b) => Number(b.pinned) - Number(a.pinned) ||
     b.uploadedAt.getTime() - a.uploadedAt.getTime());
-  return NextResponse.json(items.map(({ id, kind, name, pinned }) => ({ id, kind, name, pinned })));
+  return NextResponse.json(projects.map(({ id, kind, name, pinned, images }) => ({
+    id,
+    kind,
+    name,
+    pinned,
+    images: images.map(({ id: imageId, url }) => ({ id: imageId, url })),
+  })));
 }
 
 export async function POST(request: Request) {
@@ -44,12 +90,13 @@ export async function POST(request: Request) {
   }
 
   const kind: ImageKind = kindValue;
-  const id = randomUUID();
-  const pathname = createImagePath(kind, id, name);
+  const projectId = randomUUID();
+  const imageId = randomUUID();
+  const pathname = createImagePath(kind, projectId, imageId, 0, name);
   await put(pathname, file, {
     access: "public",
     addRandomSuffix: false,
     contentType: file.type,
   });
-  return NextResponse.json({ id }, { status: 201 });
+  return NextResponse.json({ id: projectId }, { status: 201 });
 }

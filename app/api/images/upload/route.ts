@@ -4,6 +4,7 @@ import {
   ALLOWED_IMAGE_TYPES,
   createImagePath,
   MAX_IMAGE_SIZE_BYTES,
+  MAX_PROJECT_IMAGES,
   parseImagePath,
 } from "@/lib/image-metadata";
 
@@ -24,7 +25,14 @@ export async function POST(request: Request) {
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         if (!clientPayload) throw new Error("Missing image details.");
 
-        let payload: { kind?: unknown; name?: unknown; mimeType?: unknown };
+        let payload: {
+          kind?: unknown;
+          name?: unknown;
+          mimeType?: unknown;
+          projectId?: unknown;
+          imageId?: unknown;
+          order?: unknown;
+        };
         try {
           payload = JSON.parse(clientPayload);
         } catch {
@@ -36,10 +44,21 @@ export async function POST(request: Request) {
           !metadata ||
           payload.kind !== metadata.kind ||
           payload.name !== metadata.name ||
+          payload.projectId !== metadata.id ||
+          payload.imageId !== metadata.imageId ||
+          payload.order !== metadata.order ||
           metadata.pinned ||
+          metadata.order >= MAX_PROJECT_IMAGES ||
+          (metadata.kind === "certification" && metadata.order !== 0) ||
           typeof payload.mimeType !== "string" ||
           !ALLOWED_IMAGE_TYPES.includes(payload.mimeType) ||
-          createImagePath(metadata.kind, metadata.id, metadata.name) !== pathname
+          createImagePath(
+            metadata.kind,
+            metadata.id,
+            metadata.imageId,
+            metadata.order,
+            metadata.name,
+          ) !== pathname
         ) {
           throw new Error("Invalid image details.");
         }

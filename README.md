@@ -21,5 +21,7 @@ browser instead of through a Vercel Function request. In Vercel, create a
 to the Production and Preview environments you use. For local development,
 connect Development and add the token to `.env.local`.
 
-Pinned images stay above unpinned images in the public galleries. If multiple
-images are pinned, the most recently pinned image appears first.
+Projects can include up to 10 images; certifications use one image each. Click
+a project card to open its image gallery, then click an image to open the
+full-size file in a new tab. Pinned projects stay above unpinned projects; if
+multiple projects are pinned, the most recently pinned appears first.
