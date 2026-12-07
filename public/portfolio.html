@@ -110,8 +110,20 @@ section.plain.wide{max-width:none}
 section.plain{margin:4.5rem 0 0;max-width:38rem}
 section.plain p{margin:0 0 1rem}
 .contact a{font:700 1.4rem var(--display);text-decoration:underline;text-underline-offset:.2em}
+.contact-form{display:grid;gap:.85rem;max-width:34rem;margin:1.5rem 0}
+.contact-form label{display:grid;gap:.25rem;font:500 1rem var(--display)}
+.contact-form input,.contact-form textarea{width:100%;padding:.65rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:400 1rem/1.5 var(--body)}
+.contact-form textarea{min-height:9rem;resize:vertical}
+.contact-form button{justify-self:start;padding:.7rem 1rem;border:0;background:var(--ink);color:var(--bg);font:700 1rem var(--display);cursor:pointer}
+.contact-form button:disabled{opacity:.6;cursor:wait}
+.contact-form-status{min-height:1.5rem;margin:0;color:var(--muted)}
+.contact-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.whatsapp-float{position:fixed;right:calc(1.25rem + env(safe-area-inset-right,0px));bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:30;display:grid;width:3.5rem;height:3.5rem;place-items:center;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 4px 14px rgb(0 0 0/.25);transition:transform .2s,background .2s}
+.whatsapp-float:hover{transform:translateY(-2px);background:#1ebe5d}
+.whatsapp-float svg{width:1.75rem;height:1.75rem}
 footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
 @media (max-width:560px){.layer .tag{display:none}header nav{gap:1rem}}
+@media (prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
 </style>
 </head>
 <body>
@@ -137,7 +149,7 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
 <div class="wrap">
   <header data-reveal>
     <span>Hussein Farroukh</span>
-    <nav><a href="#stack">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="/dashboard">Dashboard</a></nav>
+    <nav><a href="#stack">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main>
@@ -195,13 +207,27 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
 
     <section class="plain" id="about" data-reveal>
       <h2>About</h2>
-      <p>Write two or three sentences here: where you work or have worked, what kind of products you like building, and what you’re looking for next.</p>
+      <p>I'm a Computer Engineering student and aspiring Full Stack Developer with hands-on experience building web applications and working with modern technologies such as JavaScript, TypeScript, React, Next.js, and Node.js. I've contributed to projects across different industries, focusing on creating responsive, user-friendly, and practical digital solutions. I'm currently looking for an opportunity to join a development team where I can contribute, grow as an engineer, and build software that makes a real impact.</p>
     </section>
 
     <section class="plain contact" id="contact" data-reveal>
       <h2>Contact</h2>
       <p>Open to new projects and roles.</p>
       <a href="mailto:husseinfarroukh4@gmail.com">husseinfarroukh4@gmail.com</a>
+      <form class="contact-form" id="contact-form">
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+        <label for="contact-email">Your email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" maxlength="5000" required></textarea>
+        <div class="contact-honeypot" aria-hidden="true">
+          <label for="contact-website">Leave this field empty</label>
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit">Send message</button>
+        <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
   <section id="dashboard" hidden="">
       <h2>Dashboard</h2>
@@ -228,6 +254,13 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
   </div>
   <ul id="project-gallery-images" class="gallery"></ul>
 </dialog>
+
+  <a class="whatsapp-float" href="https://wa.me/96171476935" target="_blank" rel="noopener noreferrer" aria-label="Message Hussein on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.2-4.3a8.2 8.2 0 1 1 15.5-4.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8.1 7.2c-.3 0-.7.1-1 .5-.3.3-1.1 1.1-1.1 2.6 0 1.6 1.1 3.1 1.3 3.3.2.2 2.2 3.5 5.4 4.6 2.7 1 3.3.8 3.9.7.6-.1 1.8-.8 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.4-.3-.8-.5l-2.2-1c-.3-.1-.6-.2-.8.2-.3.4-.9 1-1.1 1.2-.2.2-.4.3-.7.1-.4-.2-1.6-.6-2.9-1.8-1.1-1-1.8-2-2-2.4-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7l-.9-2.2c-.2-.5-.5-.7-.8-.7h-.7Z" fill="currentColor" transform="translate(0 -.3) scale(.83) translate(2.2 2.4)"/>
+    </svg>
+  </a>
 
 <script>
 (function(){
@@ -472,6 +505,41 @@ if(window.claude&&claude.use){
     renderGallery(projects, "project");
     renderGallery(certifications, "certification");
   } catch (_) {}
+})();
+</script>
+<script>
+(function(){
+const form = document.getElementById("contact-form");
+const status = document.getElementById("contact-form-status");
+const button = form.querySelector('button[type="submit"]');
+form.addEventListener("submit", async function(event){
+  event.preventDefault();
+  button.disabled = true;
+  status.textContent = "Sending…";
+  const values = new FormData(form);
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        name: values.get("name"),
+        email: values.get("email"),
+        message: values.get("message"),
+        website: values.get("website")
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not send your message.");
+    form.reset();
+    status.textContent = "Thanks! Your message has been sent.";
+  } catch (error) {
+    status.textContent = error instanceof Error
+      ? error.message
+      : "Could not send your message. Please try again or email me directly.";
+  } finally {
+    button.disabled = false;
+  }
+});
 })();
 </script>
 </body></html>

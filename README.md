@@ -25,3 +25,11 @@ Projects can include up to 10 images; certifications use one image each. Click
 a project card to open its image gallery, then click an image to open the
 full-size file in a new tab. Pinned projects stay above unpinned projects; if
 multiple projects are pinned, the most recently pinned appears first.
+
+## Contact form
+
+The portfolio contact form sends messages through Resend to
+`husseinfarroukh4@gmail.com`. Create a Resend API key and verify the sender
+address or domain, then set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in
+`.env.local` and in the Vercel environments where the site is deployed. The
+WhatsApp button opens a chat with the configured portfolio number.
