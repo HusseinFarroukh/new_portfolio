@@ -89,6 +89,8 @@ section.plain.wide{max-width:none}
 .project-gallery-dialog .gallery{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));margin-top:1rem}
 .project-gallery-dialog .gallery a{display:block}
 .project-gallery-dialog .gallery img{aspect-ratio:4/3}
+.load-more{display:block;margin:1.5rem auto 0;padding:.65rem 1rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1rem var(--display);cursor:pointer}
+.load-more:hover{border-color:var(--fe)}
 .reveal{opacity:0;transform:translateY(1.25rem);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .reveal.revealed{opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -404,7 +406,9 @@ if(window.claude&&claude.use){
 
     function renderGallery(target, kind) {
       target.textContent = "";
-      const matching = items.filter((item) => item.kind === kind);
+      const matching = items.filter((item) =>
+        item.kind === kind && Array.isArray(item.images) && item.images.length
+      );
       if (!matching.length) {
         const empty = document.createElement("p");
         empty.className = "empty";
@@ -417,9 +421,10 @@ if(window.claude&&claude.use){
 
       const list = document.createElement("ul");
       list.className = "gallery";
-      matching.forEach((item) => {
-        if (!Array.isArray(item.images) || !item.images.length) return;
+      list.id = `${kind}-gallery-list`;
+      matching.forEach((item, index) => {
         const li = document.createElement("li");
+        if (index >= 3) li.hidden = true;
         const figure = document.createElement("figure");
         const image = document.createElement("img");
         image.src = item.images[0].url;
@@ -450,6 +455,18 @@ if(window.claude&&claude.use){
       });
       target.appendChild(list);
       list.querySelectorAll("li").forEach(window.observePortfolioReveal);
+      if (matching.length > 3) {
+        const loadMore = document.createElement("button");
+        loadMore.type = "button";
+        loadMore.className = "load-more";
+        loadMore.textContent = "Load more";
+        loadMore.setAttribute("aria-controls", list.id);
+        loadMore.addEventListener("click", () => {
+          list.querySelectorAll("li[hidden]").forEach((item) => { item.hidden = false; });
+          loadMore.remove();
+        });
+        target.appendChild(loadMore);
+      }
     }
 
     renderGallery(projects, "project");
