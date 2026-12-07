@@ -26,8 +26,9 @@
   --fe:#5CC3D6; --api:#8E9DEB; --db:#E3A843; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--body)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #intro{
   position:fixed;inset:0;z-index:100;
   display:grid;place-content:center;justify-items:center;gap:1rem;
@@ -49,8 +50,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(-
 @media (prefers-reduced-motion:reduce){#intro{display:none;animation:none}#intro span,#intro i{animation:none}}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--fe);outline-offset:3px}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;font-family:var(--display);font-weight:700}
+.wrap{position:relative;z-index:1;max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;background:var(--bg);font-family:var(--display);font-weight:700}
 header>span{display:grid;gap:.2rem;padding-left:.75rem;border-left:4px solid var(--fe);font-family:var(--display);font-size:1rem;font-weight:800;line-height:1.1;letter-spacing:.14em;text-transform:uppercase}
 header>span::after{content:"Fullstack Developer";font-size:.68rem;font-weight:500;letter-spacing:.22em;color:var(--muted)}
 header nav{display:flex;gap:1.5rem;font-weight:500}
@@ -61,7 +62,7 @@ h1{font:800 clamp(2.4rem,7vw,4.6rem)/1.02 var(--display);letter-spacing:-.025em;
 h2{font:700 1.5rem/1.2 var(--display);margin:0 0 .5rem}
 .stack-intro{max-width:38rem;color:var(--muted);margin:0 0 1.5rem}
 .stack{border-top:1px solid var(--line)}
-.layer{border-bottom:1px solid var(--line);border-left:8px solid var(--c);background:transparent;transition:background .2s}
+.layer{border-bottom:1px solid var(--line);border-left:8px solid var(--c);background:transparent;transition:background .6s}
 .layer[data-open="true"]{background:var(--surface)}
 .layer button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:1.25rem 1.25rem;cursor:pointer;font-family:var(--display)}
 .layer button:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
@@ -112,18 +113,12 @@ section.plain.wide{max-width:none}
 section.plain{margin:4.5rem 0 0;max-width:38rem}
 section.plain p{margin:0 0 1rem}
 .contact a{font:700 1.4rem var(--display);text-decoration:underline;text-underline-offset:.2em}
-.contact-form{display:grid;gap:.85rem;max-width:34rem;margin:1.5rem 0}
-.contact-form label{display:grid;gap:.25rem;font:500 1rem var(--display)}
-.contact-form input,.contact-form textarea{width:100%;padding:.65rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:400 1rem/1.5 var(--body)}
-.contact-form textarea{min-height:9rem;resize:vertical}
-.contact-form button{justify-self:start;padding:.7rem 1rem;border:0;background:var(--ink);color:var(--bg);font:700 1rem var(--display);cursor:pointer}
-.contact-form-status{min-height:1.5rem;margin:0;color:var(--muted)}
 .whatsapp-float{position:fixed;right:calc(1.25rem + env(safe-area-inset-right,0px));bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:30;display:grid;width:3.5rem;height:3.5rem;place-items:center;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 4px 14px rgb(0 0 0/.25);transition:transform .2s,background .2s}
 .whatsapp-float:hover{transform:translateY(-2px);background:#1ebe5d}
 .whatsapp-float svg{width:1.75rem;height:1.75rem}
 footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
 @media (max-width:560px){.layer .tag{display:none}header nav{gap:1rem}header>span{font-size:.85rem;letter-spacing:.08em}header>span::after{letter-spacing:.14em}}
-@media (prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
+@media (prefers-reduced-motion:reduce){.layer,.whatsapp-float{transition:none}}
 </style>
 </head>
 <body>
@@ -163,11 +158,11 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
       <div class="layer fe" data-open="true">
         <button type="button" aria-expanded="true" aria-controls="p-fe"><span class="name">Interface</span><span class="tag">What people see and touch</span></button>
         <div class="panel" id="p-fe">
-          <p>Fast, accessible front ends that stay simple as they grow.</p>
+          <p>I build responsive, accessible interfaces that turn complex requirements into clear, intuitive user experiences.</p>
           <p class="skills">React · TypeScript · Next.js · Tailwind CSS</p>
           <ul>
-            <li><strong>Project one</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
-            <li><strong>Project two</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
+            <li><strong>Responsive Web Experiences</strong><span>Creating mobile-first layouts that adapt across screen sizes and keep key interactions easy to use.</span></li>
+            <li><strong>Maintainable Frontend Architecture</strong><span>Building reusable React and Next.js components with TypeScript for consistent, efficient product development.</span></li>
           </ul>
         </div>
       </div>
@@ -175,10 +170,10 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
       <div class="layer api" data-open="false">
         <button type="button" aria-expanded="false" aria-controls="p-api"><span class="name">Services</span><span class="tag">Where the logic lives</span></button>
         <div class="panel" id="p-api" hidden="">
-          <p>Clear APIs, reliable auth, and background work that doesn’t fall over.</p>
+          <p>I build dependable backend services that power product features, connect systems, and protect user data.</p>
           <p class="skills">Node.js · Python · REST · GraphQL</p>
           <ul>
-            <li><strong>Project three</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
+            <li><strong>Backend APIs & Services</strong><span>Designing clear REST and GraphQL APIs, implementing authentication, and building reliable server-side workflows.</span></li>
           </ul>
         </div>
       </div>
@@ -186,10 +181,10 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
       <div class="layer db" data-open="false">
         <button type="button" aria-expanded="false" aria-controls="p-db"><span class="name">Data</span><span class="tag">Where it’s stored and kept safe</span></button>
         <div class="panel" id="p-db" hidden="">
-          <p>Schemas that fit the product, queries that stay quick, deploys that can be rolled back.</p>
+          <p>I build reliable data foundations that keep information organized, performant, and ready to scale.</p>
           <p class="skills">PostgreSQL · Redis · Docker · CI/CD</p>
           <ul>
-            <li><strong>Project four</strong><span>One line on the problem it solved and the result. Replace this text.</span></li>
+            <li><strong>Data Architecture & Reliability</strong><span>Designing PostgreSQL schemas, optimizing queries, and supporting repeatable deployments with Docker and CI/CD.</span></li>
           </ul>
         </div>
       </div>
@@ -213,17 +208,7 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
     <section class="plain contact" id="contact" data-reveal>
       <h2>Contact</h2>
       <p>Open to new projects and roles.</p>
-      <a href="mailto:husseinfarroukh4@gmail.com">husseinfarroukh4@gmail.com</a>
-      <form class="contact-form" id="contact-form">
-        <label for="contact-name">Your name</label>
-        <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-        <label for="contact-email">Your email</label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-        <label for="contact-message">Message</label>
-        <textarea id="contact-message" name="message" maxlength="5000" required></textarea>
-        <button type="submit">Send message</button>
-        <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
-      </form>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=husseinfarroukh4%40gmail.com" target="_blank" rel="noopener noreferrer">husseinfarroukh4@gmail.com</a>
     </section>
   <section id="dashboard" hidden="">
       <h2>Dashboard</h2>
@@ -260,21 +245,98 @@ footer{margin:5rem 0 2rem;color:var(--muted);font-size:.95rem}
 
 <script>
 (function(){
-  var layers=document.querySelectorAll('.layer');
-  layers.forEach(function(layer){
-    var btn=layer.querySelector('button');
-    var panel=layer.querySelector('.panel');
-    btn.addEventListener('click',function(){
-      var open=layer.getAttribute('data-open')==='true';
-      layers.forEach(function(l){
-        l.setAttribute('data-open','false');
-        l.querySelector('button').setAttribute('aria-expanded','false');
-        l.querySelector('.panel').hidden=true;
+  var layers = document.querySelectorAll('.layer');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var duration = 800;
+  var easing = 'cubic-bezier(.2,.8,.2,1)';
+
+  function clearAnimationStyles(panel) {
+    panel.style.overflow = '';
+    panel._a = null;
+  }
+
+  function openPanel(panel) {
+    var wasHidden = panel.hidden;
+    var startHeight = 0;
+    var startPadding = 0;
+    var startOpacity = 0;
+
+    if (!wasHidden) {
+      var currentStyle = getComputedStyle(panel);
+      startHeight = panel.getBoundingClientRect().height;
+      startPadding = parseFloat(currentStyle.paddingBottom) || 0;
+      startOpacity = parseFloat(currentStyle.opacity) || 0;
+    }
+
+    if (panel._a) panel._a.cancel();
+    panel._a = null;
+    panel.hidden = false;
+    if (reduce || !panel.animate) {
+      clearAnimationStyles(panel);
+      return;
+    }
+
+    var targetHeight = panel.scrollHeight;
+    var targetPadding = parseFloat(getComputedStyle(panel).paddingBottom) || 0;
+    panel.style.overflow = 'hidden';
+    var animation = panel._a = panel.animate(
+      [
+        {height: startHeight + 'px', paddingBottom: startPadding + 'px', opacity: startOpacity},
+        {height: targetHeight + 'px', paddingBottom: targetPadding + 'px', opacity: 1}
+      ],
+      {duration: duration, easing: easing}
+    );
+    animation.onfinish = function() {
+      if (panel._a !== animation) return;
+      clearAnimationStyles(panel);
+    };
+  }
+
+  function closePanel(panel) {
+    if (panel.hidden) return;
+
+    var currentStyle = getComputedStyle(panel);
+    var startHeight = panel.getBoundingClientRect().height;
+    var startPadding = parseFloat(currentStyle.paddingBottom) || 0;
+    var startOpacity = parseFloat(currentStyle.opacity) || 0;
+
+    if (panel._a) panel._a.cancel();
+    panel._a = null;
+    if (reduce || !panel.animate) {
+      panel.hidden = true;
+      clearAnimationStyles(panel);
+      return;
+    }
+
+    panel.style.overflow = 'hidden';
+    var animation = panel._a = panel.animate(
+      [
+        {height: startHeight + 'px', paddingBottom: startPadding + 'px', opacity: startOpacity},
+        {height: '0px', paddingBottom: '0px', opacity: 0}
+      ],
+      {duration: duration * 0.7, easing: easing}
+    );
+    animation.onfinish = function() {
+      if (panel._a !== animation) return;
+      panel.hidden = true;
+      clearAnimationStyles(panel);
+    };
+  }
+
+  layers.forEach(function(layer) {
+    var button = layer.querySelector('button');
+    var panel = layer.querySelector('.panel');
+    button.addEventListener('click', function() {
+      var wasOpen = layer.getAttribute('data-open') === 'true';
+      layers.forEach(function(item) {
+        item.setAttribute('data-open', 'false');
+        item.querySelector('button').setAttribute('aria-expanded', 'false');
+        closePanel(item.querySelector('.panel'));
       });
-      if(!open){
-        layer.setAttribute('data-open','true');
-        btn.setAttribute('aria-expanded','true');
-        panel.hidden=false;
+      if (!wasOpen) {
+        layer.setAttribute('data-open', 'true');
+        button.setAttribute('aria-expanded', 'true');
+        openPanel(panel);
       }
     });
   });
@@ -504,17 +566,195 @@ if(window.claude&&claude.use){
 })();
 </script>
 <script>
-(function(){
-const form = document.getElementById("contact-form");
-const status = document.getElementById("contact-form-status");
-form.addEventListener("submit", function(event){
-  event.preventDefault();
-  const values = new FormData(form);
-  const subject = `Portfolio message from ${values.get("name")}`;
-  const body = `Name: ${values.get("name")}\nEmail: ${values.get("email")}\n\n${values.get("message")}`;
-  status.textContent = "Your email app should open with the message ready. Send it from your email app to complete delivery.";
-  window.location.href = `mailto:husseinfarroukh4@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var cv = document.createElement("canvas");
+  cv.id = "bg";
+  cv.setAttribute("aria-hidden", "true");
+  var ctx = cv.getContext("2d");
+  if (!ctx) return;
+  document.body.insertBefore(cv, document.body.firstChild);
+
+  var w = 0, h = 0, nodes = [];
+  var color = "#1F7A8C";
+  var mouse = {x: -9999, y: -9999};
+  var lastY = window.scrollY || 0;
+  var energy = 0;
+
+  function readColor() {
+    var value = getComputedStyle(document.documentElement).getPropertyValue("--fe").trim();
+    if (value) color = value;
+  }
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr;
+    cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var wanted = Math.min(90, Math.round(w * h / 16000));
+    while (nodes.length < wanted) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        z: 0.4 + Math.random() * 0.6
+      });
+    }
+    nodes.length = wanted;
+    readColor();
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+
+    var sy = window.scrollY || 0;
+    var ds = Math.max(-120, Math.min(120, sy - lastY));
+    lastY = sy;
+    energy = energy * 0.92 + Math.min(Math.abs(ds), 60) * 0.02;
+    if (energy > 2) energy = 2;
+
+    var i, j, node, other, dx, dy, distance;
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      node.x += node.vx * (1 + energy * 2);
+      node.y += node.vy * (1 + energy * 2) - ds * node.z * 0.6;
+      if (node.y < -20) node.y += h + 40;
+      else if (node.y > h + 20) node.y -= h + 40;
+      if (node.x < 0 || node.x > w) node.vx *= -1;
+
+      dx = node.x - mouse.x;
+      dy = node.y - mouse.y;
+      distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 70 && distance > 0) {
+        node.x += dx / distance * (1 - distance / 70) * 1.5;
+        node.y += dy / distance * (1 - distance / 70) * 1.5;
+      }
+
+      ctx.globalAlpha = Math.min(1, 0.55 + energy * 0.2);
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, 2, 0, 6.2832);
+      ctx.fill();
+    }
+
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      for (j = i + 1; j < nodes.length; j++) {
+        other = nodes[j];
+        dx = node.x - other.x;
+        dy = node.y - other.y;
+        distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 130) {
+          ctx.globalAlpha = Math.min(1, (1 - distance / 130) * 0.3 * (1 + energy));
+          ctx.beginPath();
+          ctx.moveTo(node.x, node.y);
+          ctx.lineTo(other.x, other.y);
+          ctx.stroke();
+        }
+      }
+
+      dx = node.x - mouse.x;
+      dy = node.y - mouse.y;
+      distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 170) {
+        ctx.globalAlpha = (1 - distance / 170) * 0.6;
+        ctx.beginPath();
+        ctx.moveTo(node.x, node.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.stroke();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    window.requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", function (event) {
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+  }, {passive: true});
+  document.addEventListener("pointerleave", function () {
+    mouse.x = mouse.y = -9999;
+  });
+  window.addEventListener("pointerup", function (event) {
+    if (event.pointerType === "touch") mouse.x = mouse.y = -9999;
+  });
+
+  var theme = window.matchMedia("(prefers-color-scheme: dark)");
+  if (theme.addEventListener) theme.addEventListener("change", readColor);
+
+  resize();
+  tick();
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var raf = 0;
+  function stop() {
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  }
+
+  ["wheel", "touchstart", "keydown"].forEach(function (type) {
+    window.addEventListener(type, stop, {passive: true});
+  });
+
+  function ease(t) {
+    return t < 0.5
+      ? 4 * t * t * t
+      : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function go(element, id) {
+    stop();
+    var padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var from = window.scrollY;
+    var to = Math.max(0, element.getBoundingClientRect().top + from - padding - 16);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (to > max) to = max;
+    var distance = to - from;
+    if (Math.abs(distance) < 2) return;
+
+    var duration = Math.min(2600, 1100 + Math.abs(distance) * 0.6);
+    var start = performance.now();
+
+    function step(now) {
+      var progress = Math.min(1, (now - start) / duration);
+      window.scrollTo(0, from + distance * ease(progress));
+      raf = progress < 1 ? requestAnimationFrame(step) : 0;
+    }
+
+    raf = requestAnimationFrame(step);
+    try {
+      history.replaceState(history.state, "", "#" + id);
+    } catch (error) {
+      // Scrolling still works if the browser blocks history updates.
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var anchor = event.target.closest && event.target.closest('a[href^="#"]');
+    if (!anchor || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        anchor.target === "_blank") return;
+    var id = anchor.getAttribute("href").slice(1);
+    var element = id && document.getElementById(id);
+    if (!element) return;
+    event.preventDefault();
+    go(element, id);
+  });
 })();
 </script>
 </body></html>

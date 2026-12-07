@@ -28,7 +28,6 @@ multiple projects are pinned, the most recently pinned appears first.
 
 ## Contact
 
-The portfolio contact form opens the visitor's default email app with a
-pre-filled message addressed to `husseinfarroukh4@gmail.com`. The visitor must
-send the message from their email app. The WhatsApp button opens a chat with the
+The contact email link opens a Gmail compose window addressed to
+`husseinfarroukh4@gmail.com`. The WhatsApp button opens a chat with the
 configured portfolio number.
